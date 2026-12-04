@@ -1,3 +1,5 @@
+import '../../l10n/app_localizations.dart';
+
 /// Why a platform secure-storage (keyring) operation failed.
 ///
 /// The Linux implementation of `flutter_secure_storage` is a thin libsecret
@@ -50,16 +52,16 @@ class SecureStorageException implements Exception {
   /// Callers prefix it with their own provider-specific lead ("Couldn't save
   /// your Jellyfin session on this device."), so the phrasing here stays
   /// generic and actionable.
-  String get remedy {
+  String remedy(AppLocalizations l10n) {
     switch (failure) {
       case SecureStorageFailure.unavailable:
-        return 'This device has no keyring available to store it securely.';
+        return l10n.coreDeviceKeyringAvailableStoreSecurely;
       case SecureStorageFailure.locked:
-        return 'Unlock your keyring and try again.';
+        return l10n.coreUnlockKeyringTry;
       case SecureStorageFailure.denied:
-        return 'Your keyring refused access to Linthra.';
+        return l10n.coreKeyringRefused;
       case SecureStorageFailure.unknown:
-        return 'Try again.';
+        return l10n.coreTryAgain;
     }
   }
 

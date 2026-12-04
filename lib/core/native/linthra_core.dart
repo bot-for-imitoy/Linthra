@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:ffi/ffi.dart';
 
 import 'linthra_core_ffi.dart';
+import '../l10n/app_localizations.dart';
 
 /// The Rust core (native/linthra_core), which runs Linthra's backend.
 ///
@@ -23,7 +24,7 @@ abstract final class LinthraCore {
   static bool get isAvailable => _available ??= _probe();
 
   /// Throws when [isAvailable] is false, saying why the app can't run.
-  static void ensureAvailable() {
+  static void ensureAvailable(AppLocalizations l10n) {
     if (isAvailable) return;
     throw StateError(
       'The Rust core (liblinthra_core) is missing, or not the version this '

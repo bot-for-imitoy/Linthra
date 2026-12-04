@@ -881,5 +881,17 @@
         "description": "cacheRefused"
       }
     }
+  },
+  "coreTryAgain": "请重试。",
+  "@coreTryAgain": {
+    "description": "[core] Generic retry remedy"
+  },
+  "coreRequestFailedRustCore": "请求在 Rust 核心内失败",
+  "@coreRequestFailedRustCore": {
+    "description": "[core] HTTP-layer failure message"
+  },
+  "coreTlsHandshakeFailed": "TLS 握手失败：服务器证书不受信任",
+  "@coreTlsHandshakeFailed": {
+    "description": "[core] HTTP-layer TLS failure message"
   }
 }

@@ -7785,5 +7785,17 @@
         "description": "cacheRefused"
       }
     }
+  },
+  "coreTryAgain": "Try again.",
+  "@coreTryAgain": {
+    "description": "[core] Generic retry remedy"
+  },
+  "coreRequestFailedRustCore": "The request failed in the Rust core",
+  "@coreRequestFailedRustCore": {
+    "description": "[core] HTTP-layer failure message"
+  },
+  "coreTlsHandshakeFailed": "TLS handshake failed: the server certificate is not trusted",
+  "@coreTlsHandshakeFailed": {
+    "description": "[core] HTTP-layer TLS failure message"
   }
 }

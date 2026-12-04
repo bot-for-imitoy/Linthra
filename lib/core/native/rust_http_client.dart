@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 
 import 'api/http.dart' as rust;
 import 'linthra_bridge.dart';
+import '../l10n/app_localizations.dart';
 
 /// A `package:http` client whose requests go out through the Rust core
 /// (native/linthra_core/src/http/), with TLS checked by the platform's trust
@@ -63,7 +64,7 @@ class RustHttpClient extends http.BaseClient {
           return;
         }
         if (failure != null) {
-          bodyStream.addError(_exception(failure));
+          bodyStream.addError(_exception(failure, l10n));
           bodyStream.close();
           return;
         }
@@ -71,7 +72,7 @@ class RustHttpClient extends http.BaseClient {
       },
       onError: (Object error, StackTrace stackTrace) {
         final http.ClientException failed =
-            http.ClientException('The request failed in the Rust core');
+            http.ClientException(l10n.coreRequestFailedRustCore);
         if (!head.isCompleted) {
           head.completeError(failed, stackTrace);
         } else {
@@ -103,13 +104,16 @@ class RustHttpClient extends http.BaseClient {
     return joined;
   }
 
-  static http.ClientException _exception(rust.HttpFailure failure) =>
+  static http.ClientException _exception(
+    rust.HttpFailure failure,
+    AppLocalizations l10n,
+  ) =>
       http.ClientException(switch (failure) {
         rust.HttpFailure.insecure =>
-          'TLS handshake failed: the server certificate is not trusted',
-        rust.HttpFailure.timedOut => 'The request timed out',
-        rust.HttpFailure.unreachable => 'The server could not be reached',
-        rust.HttpFailure.badResponse => 'The server sent an invalid answer',
-        rust.HttpFailure.badRequest => 'The request could not be made',
+          l10n.coreTlsHandshakeFailed,
+        rust.HttpFailure.timedOut => l10n.coreRequestTimed,
+        rust.HttpFailure.unreachable => l10n.coreServerCouldReached,
+        rust.HttpFailure.badResponse => l10n.coreServerSentInvalidAnswer,
+        rust.HttpFailure.badRequest => l10n.coreRequestCouldMade,
       });
 }
